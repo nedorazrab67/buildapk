@@ -12,9 +12,18 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
+      - name: Build with Buildozer (guysoft)
+        uses: guysoft/buildozer-action@master
+  id: buildozer
+  with:
+    workdir: .
+    buildozer_version: stable
+- name: Build with Buildozer (guysoft)
+  uses: guysoft/buildozer-action@master
+  id: buildozer
+  with:
+    workdir: .
+    buildozer_version: stable
         id: buildozer
         with:
           # 🔑 Ключевое изменение: используем стабильный образ
