@@ -1,0 +1,8 @@
+FROM kivy/buildozer:latest
+
+# Удаляем проблемный PPA openjdk-r, который ломает apt update на Ubuntu 26.04
+RUN sudo rm -f /etc/apt/sources.list.d/openjdk-r-ubuntu-ppa-*.list && \
+    sudo apt-get update && \
+    sudo apt-get install -y --no-install-recommends openjdk-17-jdk && \
+    sudo apt-get clean && \
+    sudo rm -rf /var/lib/apt/lists/*
