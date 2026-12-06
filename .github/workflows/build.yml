@@ -3,12 +3,10 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
-  pull_request:
-  workflow_dispatch: # Позволяет запускать сборку вручную
+  workflow_dispatch:
 
 jobs:
   build-android:
-    name: Build with Buildozer
     runs-on: ubuntu-latest
 
     steps:
@@ -19,8 +17,10 @@ jobs:
         uses: ArtemSBulgakov/buildozer-action@v1
         id: buildozer
         with:
+          # 🔑 Ключевое изменение: используем стабильный образ
+          image: kivy/buildozer:stable
           buildozer_version: stable
-          # Если buildozer.spec находится не в корне, укажите путь:
+          # Если buildozer.spec не в корне, раскомментируйте и укажите путь:
           # workdir: path/to/your/app
 
       - name: Upload APK artifact
